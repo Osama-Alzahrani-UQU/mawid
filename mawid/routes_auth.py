@@ -23,7 +23,7 @@ def login():
         uid = (request.form.get("university_id") or "").strip()
         password = request.form.get("password") or ""
         db = get_db()
-        user = db.execute("SELECT * FROM user WHERE university_id = ?", (uid,)).fetchone()
+        user = db.execute("SELECT * FROM user WHERE LOWER(university_id) = LOWER(?)", (uid,)).fetchone()
         error = "Invalid university ID or password."
         if user is not None and not user["is_active"]:
             error = "This account has been deactivated. Please contact the department coordinator."

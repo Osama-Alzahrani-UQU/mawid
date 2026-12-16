@@ -79,13 +79,13 @@ def seed_demo_data(db):
 
     # weekday numbers: 0=Mon 1=Tue 2=Wed 3=Thu 6=Sun (UQU week is Sun-Thu)
     faculty = [
-        ("F1001", "Dr. Saeed Al-Harbi", "Computer Science", "Assistant Professor", "Building C - Room 2.14",
+        ("Example06", "Dr. Saeed Al-Harbi", "Computer Science", "Assistant Professor", "Building C - Room 2.14",
          0, ["CS3809", "CS3701"], [(6, "10:00", "12:00", 15), (1, "10:00", "11:00", 15)]),
-        ("F1002", "Dr. Fahad Al-Otaibi", "Computer Science", "Associate Professor", "Building C - Room 3.02",
+        ("Example07", "Dr. Fahad Al-Otaibi", "Computer Science", "Associate Professor", "Building C - Room 3.02",
          0, ["CS2301", "CS3111"], [(0, "09:00", "10:30", 15), (2, "12:00", "13:00", 20)]),
-        ("F1003", "Dr. Majed Al-Qurashi", "Information Systems", "Assistant Professor", "Building D - Room 1.20",
+        ("Example08", "Dr. Majed Al-Qurashi", "Information Systems", "Assistant Professor", "Building D - Room 1.20",
          1, ["IS2201", "CS3701"], [(6, "13:00", "14:00", 15), (3, "09:00", "10:00", 15)]),
-        ("F1004", "Dr. Hani Al-Ghamdi", "Software Engineering", "Professor", "Building C - Room 4.11",
+        ("Example09", "Dr. Hani Al-Ghamdi", "Software Engineering", "Professor", "Building C - Room 4.11",
          0, ["SE3402", "CS3809"], [(1, "12:00", "13:30", 15)]),
     ]
     fac_ids = {}
@@ -106,14 +106,14 @@ def seed_demo_data(db):
             )
 
     students = [
-        ("S1001", "Khalid Al-Shehri"),
-        ("S1002", "Abdullah Al-Malki"),
-        ("S1003", "Turki Al-Zahrani"),
-        ("S1004", "Nawaf Al-Juhani"),
-        ("S1005", "Yousef Al-Harthi"),
+        ("Example01", "Khalid Al-Shehri"),
+        ("Example02", "Abdullah Al-Malki"),
+        ("Example03", "Turki Al-Zahrani"),
+        ("Example04", "Nawaf Al-Juhani"),
+        ("Example05", "Yousef Al-Harthi"),
     ]
     stu_ids = [add_user(uid, name, f"{uid.lower()}@example.edu", "student", "Computer Science") for uid, name in students]
-    add_user("A0001", "Eng. Yasser Al-Sulami (Coordinator)", "a0001@example.edu", "admin", "Computer Science")
+    add_user("Example10", "Eng. Yasser Al-Sulami (Coordinator)", "example10@example.edu", "admin", "Computer Science")
 
     # ---- appointment history (past 4 weeks) + a few upcoming bookings
     rng = random.Random(1448)
@@ -142,7 +142,7 @@ def seed_demo_data(db):
                              course_id=_course_for(db, w["faculty_id"], rng))
     # today's agenda for Dr. Saeed (Tuesday window 10:00-11:00)
     for w in windows:
-        if today.weekday() == w["weekday"] and w["faculty_id"] == fac_ids["F1001"]:
+        if today.weekday() == w["weekday"] and w["faculty_id"] == fac_ids["Example06"]:
             starts = _slot_starts(w)
             _insert_appt(db, w, stu_ids[1], today.isoformat(), starts[1], "Questions about the ER diagram",
                          "confirmed", ts, course_id=course["CS3701"])
@@ -152,7 +152,7 @@ def seed_demo_data(db):
     for offset in range(1, 8):
         day = today + timedelta(days=offset)
         for w in windows:
-            if day.weekday() != w["weekday"] or w["faculty_id"] == fac_ids["F1001"]:
+            if day.weekday() != w["weekday"] or w["faculty_id"] == fac_ids["Example06"]:
                 continue
             for start in _slot_starts(w)[:2]:
                 status = "confirmed" if (rng.random() < 0.5 or sprint == 1) else "pending"

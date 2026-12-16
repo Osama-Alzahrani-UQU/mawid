@@ -12,7 +12,7 @@
 </table></div>
 <div class="card"><h2>Add user</h2>
 <form method="post" class="stack">{{ csrf_field() }}
-<label>University ID</label><input name="university_id" required maxlength="20">
+<label>University ID</label><input name="university_id" required maxlength="20" placeholder="e.g. Example11">
 <label>Full name</label><input name="full_name" required maxlength="80">
 <label>E-mail</label><input name="email" type="email" required>
 <label>Role</label><select name="role"><option>student</option><option>faculty</option><option>admin</option></select>

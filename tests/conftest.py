@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from mawid import create_app  # noqa: E402
 from mawid.db import get_db, init_db  # noqa: E402
 
-# Tuesday 3 Nov 2026, 08:30 - Dr. Saeed (F1001, id 1) has office hours Tue 10:00-11:00 and Sun 10:00-12:00.
+# Tuesday 3 Nov 2026, 08:30 - Dr. Saeed (Example06, id 1) has office hours Tue 10:00-11:00 and Sun 10:00-12:00.
 NOW = "2026-11-03T08:30:00"
 PASSWORD = "Mawid@2026"
 SAEED = 1          # faculty, manual approval

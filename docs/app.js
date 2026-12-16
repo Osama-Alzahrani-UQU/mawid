@@ -1,6 +1,6 @@
 /* Mawid (موعد) Static Demo App for GitHub Pages (localStorage persistence) */
 (function () {
-  const STORAGE_KEY = "mawid_demo_state_v1";
+  const STORAGE_KEY = "mawid_demo_state_v2";
   const DEMO_PASS = "Mawid@2026";
   const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -48,16 +48,16 @@
       { id: 6, code: "SE3402", title: "Software Testing and Quality", department_id: 3 },
     ];
     const users = [
-      { id: 1, uid: "F1001", full_name: "Dr. Saeed Al-Harbi", email: "f1001@example.edu", role: "faculty", department_id: 1, is_active: true, password: DEMO_PASS, title: "Assistant Professor", office: "Building C - Room 2.14", auto_confirm: false, course_ids: [1, 2] },
-      { id: 2, uid: "F1002", full_name: "Dr. Fahad Al-Otaibi", email: "f1002@example.edu", role: "faculty", department_id: 1, is_active: true, password: DEMO_PASS, title: "Associate Professor", office: "Building C - Room 3.02", auto_confirm: false, course_ids: [3, 4] },
-      { id: 3, uid: "F1003", full_name: "Dr. Majed Al-Qurashi", email: "f1003@example.edu", role: "faculty", department_id: 2, is_active: true, password: DEMO_PASS, title: "Assistant Professor", office: "Building D - Room 1.20", auto_confirm: true, course_ids: [5, 2] },
-      { id: 4, uid: "F1004", full_name: "Dr. Hani Al-Ghamdi", email: "f1004@example.edu", role: "faculty", department_id: 3, is_active: true, password: DEMO_PASS, title: "Professor", office: "Building C - Room 4.11", auto_confirm: false, course_ids: [6, 1] },
-      { id: 5, uid: "S1001", full_name: "Khalid Al-Shehri", email: "s1001@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
-      { id: 6, uid: "S1002", full_name: "Abdullah Al-Malki", email: "s1002@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
-      { id: 7, uid: "S1003", full_name: "Turki Al-Zahrani", email: "s1003@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
-      { id: 8, uid: "S1004", full_name: "Nawaf Al-Juhani", email: "s1004@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
-      { id: 9, uid: "S1005", full_name: "Yousef Al-Harthi", email: "s1005@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
-      { id: 10, uid: "A0001", full_name: "Eng. Yasser Al-Sulami (Coordinator)", email: "a0001@example.edu", role: "admin", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 1, uid: "Example06", full_name: "Dr. Saeed Al-Harbi", email: "example06@example.edu", role: "faculty", department_id: 1, is_active: true, password: DEMO_PASS, title: "Assistant Professor", office: "Building C - Room 2.14", auto_confirm: false, course_ids: [1, 2] },
+      { id: 2, uid: "Example07", full_name: "Dr. Fahad Al-Otaibi", email: "example07@example.edu", role: "faculty", department_id: 1, is_active: true, password: DEMO_PASS, title: "Associate Professor", office: "Building C - Room 3.02", auto_confirm: false, course_ids: [3, 4] },
+      { id: 3, uid: "Example08", full_name: "Dr. Majed Al-Qurashi", email: "example08@example.edu", role: "faculty", department_id: 2, is_active: true, password: DEMO_PASS, title: "Assistant Professor", office: "Building D - Room 1.20", auto_confirm: true, course_ids: [5, 2] },
+      { id: 4, uid: "Example09", full_name: "Dr. Hani Al-Ghamdi", email: "example09@example.edu", role: "faculty", department_id: 3, is_active: true, password: DEMO_PASS, title: "Professor", office: "Building C - Room 4.11", auto_confirm: false, course_ids: [6, 1] },
+      { id: 5, uid: "Example01", full_name: "Khalid Al-Shehri", email: "example01@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 6, uid: "Example02", full_name: "Abdullah Al-Malki", email: "example02@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 7, uid: "Example03", full_name: "Turki Al-Zahrani", email: "example03@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 8, uid: "Example04", full_name: "Nawaf Al-Juhani", email: "example04@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 9, uid: "Example05", full_name: "Yousef Al-Harthi", email: "example05@example.edu", role: "student", department_id: 1, is_active: true, password: DEMO_PASS },
+      { id: 10, uid: "Example10", full_name: "Eng. Yasser Al-Sulami (Coordinator)", email: "example10@example.edu", role: "admin", department_id: 1, is_active: true, password: DEMO_PASS },
     ];
     const availability = [
       { id: 1, faculty_id: 1, weekday: 6, start_time: "10:00", end_time: "12:00", slot_minutes: 15, location: "Building C - Room 2.14" },
@@ -240,16 +240,16 @@
             ${flash ? `<div class="flash ${flash.kind}">${esc(flash.msg)}</div>` : ""}
             <form id="loginForm" class="stack" autocomplete="off">
               <label for="uid">University ID</label>
-              <input id="uid" name="uid" required maxlength="20" placeholder="e.g. S1001" value="${esc(route.params.uid || "")}">
+              <input id="uid" name="uid" required maxlength="20" placeholder="e.g. Example01" value="${esc(route.params.uid || "")}">
               <label for="pw">Password</label>
               <input id="pw" name="pw" type="password" required maxlength="128" value="${DEMO_PASS}">
               <p><button class="btn" style="width:100%;margin-top:14px" type="submit">Log in</button></p>
             </form>
             <p class="note">Quick demo login (password <code>Mawid@2026</code>):</p>
             <div class="quick-demo">
-              <button class="btn small ghost" data-quick="S1001">Student (S1001)</button>
-              <button class="btn small ghost" data-quick="F1001">Faculty (F1001)</button>
-              <button class="btn small ghost" data-quick="A0001">Admin (A0001)</button>
+              <button class="btn small ghost" data-quick="Example01">Student (Example01)</button>
+              <button class="btn small ghost" data-quick="Example06">Faculty (Example06)</button>
+              <button class="btn small ghost" data-quick="Example10">Admin (Example10)</button>
               <button class="btn small danger" id="resetDemoBtn">Reset Demo</button>
             </div>
           </div>
@@ -547,7 +547,7 @@
           <div class="card">
             <h2>Add user</h2>
             <form id="addUserForm" class="stack">
-              <label>University ID</label><input name="uid" placeholder="e.g. S1006" required>
+              <label>University ID</label><input name="uid" placeholder="e.g. Example11" required>
               <label>Full name</label><input name="full_name" required>
               <label>Email</label><input name="email" type="email" placeholder="user@example.edu" required>
               <label>Role</label><select name="role"><option value="student">Student</option><option value="faculty">Faculty</option></select>

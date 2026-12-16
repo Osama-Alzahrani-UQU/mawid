@@ -20,7 +20,7 @@ Run an earlier increment exactly as it was reviewed:
 MAWID_SPRINT=1 python run.py       # PowerShell:  $env:MAWID_SPRINT=1; python run.py
 ```
 
-Demo accounts (password `Mawid@2026`): student `S1001`, faculty `F1001`, admin `A0001`.
+Demo accounts (password `Mawid@2026`): student `Example01`, faculty `Example06`, admin `Example10`.
 
 Copy `.env.example` to `.env` (optional) and set `MAWID_SECRET_KEY` before deploying to production.
 

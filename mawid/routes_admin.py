@@ -27,6 +27,8 @@ def _create_user(db, uid, name, email, role, department, password=None):
     if role not in ("student", "faculty", "admin"):
         raise svc.BookingError(f"Invalid role: {role or '(empty)'}")
     dep = db.execute("SELECT id FROM department WHERE name = ?", ((department or "").strip(),)).fetchone()
+    if db.execute("SELECT 1 FROM user WHERE LOWER(university_id) = LOWER(?)", (uid,)).fetchone():
+        raise svc.BookingError(f"A user with ID {uid} or e-mail {email} already exists.")
     pw = password or current_app.config["DEFAULT_IMPORT_PASSWORD"]
     try:
         cur = db.execute("INSERT INTO user (university_id, full_name, email, role, department_id, password_hash) "

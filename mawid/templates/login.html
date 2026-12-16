@@ -14,12 +14,12 @@
       <form method="post" class="stack" autocomplete="off">
         {{ csrf_field() }}
         <label for="university_id">University ID</label>
-        <input id="university_id" name="university_id" value="{{ university_id or '' }}" required maxlength="20" placeholder="e.g. S1001">
+        <input id="university_id" name="university_id" value="{{ university_id or '' }}" required maxlength="20" placeholder="e.g. Example01">
         <label for="password">Password</label>
         <input id="password" name="password" type="password" required maxlength="128">
         <p><button class="btn" style="width:100%;margin-top:14px" type="submit">Log in</button></p>
       </form>
-      <p class="note">Demo accounts: student S1001 · faculty F1001 · admin A0001 (password Mawid@2026)</p>
+      <p class="note">Demo accounts: student Example01 · faculty Example06 · admin Example10 (password Mawid@2026)</p>
     </div>
   </div>
 </div>

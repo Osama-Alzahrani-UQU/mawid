@@ -7,7 +7,7 @@ from conftest import MAJED, NEXT_SUNDAY, SAEED, login, user_id
 
 
 def test_search_by_name_course_code_and_department(client):
-    login(client, "S1001")
+    login(client, "Example01")
     assert b"Dr. Saeed Al-Harbi" in client.get("/student/search?q=Saeed").data
     r = client.get("/student/search?q=CS3809")
     assert b"Dr. Saeed Al-Harbi" in r.data and b"Dr. Hani Al-Ghamdi" in r.data and b"2 result(s)" in r.data
@@ -36,7 +36,7 @@ def test_faculty_adds_availability_window_and_overlap_is_rejected(app, db):
 
 
 def test_student_books_free_slot_pending_until_faculty_confirms(app, db):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     with app.app_context():
         appt = svc.book(db, sid, SAEED, NEXT_SUNDAY, "10:00", "Discuss sprint backlog")
         assert svc.get_appointment(db, appt)["status"] == "pending"
@@ -45,7 +45,7 @@ def test_student_books_free_slot_pending_until_faculty_confirms(app, db):
 
 
 def test_double_booking_is_prevented(app, db):
-    a, b = user_id(app, "S1001"), user_id(app, "S1005")
+    a, b = user_id(app, "Example01"), user_id(app, "Example05")
     with app.app_context():
         svc.book(db, a, SAEED, NEXT_SUNDAY, "10:00", "First student")
         with pytest.raises(svc.BookingError):
@@ -59,20 +59,20 @@ def test_double_booking_is_prevented(app, db):
     ("2026-12-20", "10:00", "Valid reason", "14 days"),             # outside booking window
 ])
 def test_invalid_bookings_are_rejected(app, db, date, start, reason, msg):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     with app.app_context(), pytest.raises(svc.BookingError, match=msg):
         svc.book(db, sid, SAEED, date, start, reason)
 
 
 def test_cannot_book_in_the_past(app, db):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     app.config["NOW"] = "2026-11-03T10:20:00"
     with app.app_context(), pytest.raises(svc.BookingError):
         svc.book(db, sid, SAEED, "2026-11-03", "10:00", "Too late")
 
 
 def test_student_cannot_hold_two_overlapping_appointments(app, db):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     with app.app_context():
         svc.book(db, sid, SAEED, NEXT_SUNDAY, "10:00", "First")
         with pytest.raises(svc.BookingError, match="this faculty member on this day"):
@@ -84,7 +84,7 @@ def test_student_cannot_hold_two_overlapping_appointments(app, db):
 
 
 def test_cancel_respects_two_hour_cutoff(app, db):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     with app.app_context():
         today = svc.book(db, sid, SAEED, "2026-11-03", "10:00", "Starts in 90 minutes")
         with pytest.raises(svc.BookingError, match="2 hours"):
@@ -93,11 +93,11 @@ def test_cancel_respects_two_hour_cutoff(app, db):
         svc.cancel_by_student(db, later, sid)
         assert svc.get_appointment(db, later)["status"] == "cancelled"
         # slot is free again
-        assert svc.book(db, user_id(app, "S1005"), SAEED, NEXT_SUNDAY, "11:00", "Freed slot") > 0
+        assert svc.book(db, user_id(app, "Example05"), SAEED, NEXT_SUNDAY, "11:00", "Freed slot") > 0
 
 
 def test_student_cannot_cancel_someone_elses_appointment(app, db):
-    a, b = user_id(app, "S1001"), user_id(app, "S1005")
+    a, b = user_id(app, "Example01"), user_id(app, "Example05")
     with app.app_context():
         appt = svc.book(db, a, SAEED, NEXT_SUNDAY, "10:00", "My own booking")
         with pytest.raises(svc.BookingError, match="not found"):
@@ -105,7 +105,7 @@ def test_student_cannot_cancel_someone_elses_appointment(app, db):
 
 
 def test_faculty_confirm_decline_and_no_show_rules(app, db):
-    sid = user_id(app, "S1001")
+    sid = user_id(app, "Example01")
     with app.app_context():
         appt = svc.book(db, sid, SAEED, NEXT_SUNDAY, "10:00", "Approval flow")
         svc.faculty_action(db, appt, SAEED, "confirm")
@@ -120,14 +120,14 @@ def test_faculty_confirm_decline_and_no_show_rules(app, db):
 
 
 def test_faculty_agenda_shows_todays_appointments(client):
-    login(client, "F1001")
+    login(client, "Example06")
     r = client.get("/faculty/")
     assert b"Abdullah Al-Malki" in r.data and b"Turki Al-Zahrani" in r.data
     assert b"Questions about the ER diagram" in r.data
 
 
 def test_booking_through_the_web_form(client):
-    login(client, "S1001")
+    login(client, "Example01")
     r = client.post("/student/book", data={"faculty_id": SAEED, "date": NEXT_SUNDAY, "start": "10:30",
                                            "reason": "Feedback on mockups"})
     assert r.status_code == 302
