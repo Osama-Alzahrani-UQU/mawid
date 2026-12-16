@@ -192,6 +192,31 @@
     URL.revokeObjectURL(url);
   }
 
+  function renderThemeToggle(extraCls = "") {
+    return `
+      <button type="button" class="theme-toggle${extraCls ? " " + extraCls : ""}" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <mask id="mawid-moon-mask">
+              <rect x="0" y="0" width="24" height="24" fill="white"></rect>
+              <circle class="moon-cut" cx="12" cy="12" r="5" fill="black"></circle>
+            </mask>
+            <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#mawid-moon-mask)"></circle>
+            <g class="sun-rays">
+              <line x1="12" y1="1.5" x2="12" y2="3.5"></line><line x1="12" y1="20.5" x2="12" y2="22.5"></line>
+              <line x1="4.57" y1="4.57" x2="5.98" y2="5.98"></line><line x1="18.02" y1="18.02" x2="19.43" y2="19.43"></line>
+              <line x1="1.5" y1="12" x2="3.5" y2="12"></line><line x1="20.5" y1="12" x2="22.5" y2="12"></line>
+              <line x1="4.57" y1="19.43" x2="5.98" y2="18.02"></line><line x1="18.02" y1="5.98" x2="19.43" y2="4.57"></line>
+            </g>
+            <g class="moon-stars" fill="currentColor" stroke="none">
+              <circle cx="19" cy="5" r="1.1"></circle><circle cx="21" cy="9.5" r="0.85"></circle>
+            </g>
+          </svg>
+        </span>
+        <span class="theme-label">Dark</span>
+      </button>`;
+  }
+
   function renderHeader(u) {
     const unread = state.notifications.filter(n => n.user_id === u.id && !n.is_read).length;
     let links = "";
@@ -218,6 +243,7 @@
         <a class="brand" data-nav="dashboard"><span class="logo">🗓</span><span>Mawid <small>موعد · Office Hours</small></span></a>
         <nav class="main">${links}</nav>
         <div class="who">
+          ${renderThemeToggle()}
           <a class="bell" data-nav="notifications" title="Notifications">🔔${unread ? `<span class="count">${unread}</span>` : ""}</a>
           <span>${esc(u.full_name)}</span><span class="role">${esc(u.role)}</span>
           <button class="logout" id="logoutBtn">Log out</button>
@@ -228,6 +254,7 @@
   function renderLogin() {
     return `
       <div class="login-wrap">
+        ${renderThemeToggle("theme-floating")}
         <div class="login-side">
           <div class="brand" style="font-size:26px"><span class="logo">🗓</span> Mawid · موعد</div>
           <h1>Office hours, without the guesswork.</h1>
@@ -629,6 +656,7 @@
   }
 
   function bindEvents() {
+    if (window.MawidTheme) window.MawidTheme.bind();
     document.querySelectorAll("[data-nav]").forEach(el => {
       el.onclick = () => nav(el.getAttribute("data-nav"));
     });

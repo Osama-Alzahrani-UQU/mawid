@@ -4,8 +4,32 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Mawid{% endblock %} · Mawid</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
 </head>
 <body>
+{% macro theme_toggle(extra_cls='') -%}
+<button type="button" class="theme-toggle{{ ' ' + extra_cls if extra_cls }}" id="themeToggleBtn" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+  <span class="theme-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <mask id="mawid-moon-mask">
+        <rect x="0" y="0" width="24" height="24" fill="white"></rect>
+        <circle class="moon-cut" cx="12" cy="12" r="5" fill="black"></circle>
+      </mask>
+      <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" stroke="none" mask="url(#mawid-moon-mask)"></circle>
+      <g class="sun-rays">
+        <line x1="12" y1="1.5" x2="12" y2="3.5"></line><line x1="12" y1="20.5" x2="12" y2="22.5"></line>
+        <line x1="4.57" y1="4.57" x2="5.98" y2="5.98"></line><line x1="18.02" y1="18.02" x2="19.43" y2="19.43"></line>
+        <line x1="1.5" y1="12" x2="3.5" y2="12"></line><line x1="20.5" y1="12" x2="22.5" y2="12"></line>
+        <line x1="4.57" y1="19.43" x2="5.98" y2="18.02"></line><line x1="18.02" y1="5.98" x2="19.43" y2="4.57"></line>
+      </g>
+      <g class="moon-stars" fill="currentColor" stroke="none">
+        <circle cx="19" cy="5" r="1.1"></circle><circle cx="21" cy="9.5" r="0.85"></circle>
+      </g>
+    </svg>
+  </span>
+  <span class="theme-label">Dark</span>
+</button>
+{%- endmacro %}
 {% if current_user %}
 <header class="top"><div class="bar">
   <a class="brand" href="{{ url_for('index') }}"><span class="logo">🗓</span><span>Mawid <small>موعد · Office Hours</small></span></a>
@@ -29,11 +53,14 @@
   {% endif %}
   </nav>
   <div class="who">
+    {{ theme_toggle() }}
     {% if has('notifications') %}<a class="bell" href="{{ url_for('common.notifications') }}" title="Notifications">🔔{% if unread_count %}<span class="count">{{ unread_count }}</span>{% endif %}</a>{% endif %}
     <span>{{ current_user.full_name }}</span><span class="role">{{ current_user.role }}</span>
     <form method="post" action="{{ url_for('auth.logout') }}" class="inline">{{ csrf_field() }}<button>Log out</button></form>
   </div>
 </div></header>
+{% else %}
+{{ theme_toggle('theme-floating') }}
 {% endif %}
 {% block body %}
 <main>
