@@ -56,6 +56,7 @@ textarea { min-height: 90px; }
 .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .row > * { flex: 1; min-width: 140px; }
 .row > .btn, .row > button { flex: 0 0 auto; }
+.row > .avatar { flex: 0 0 auto; min-width: 0; }
 .flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; border: 1px solid transparent; }
 .flash.success { background: var(--ok-bg); color: var(--ok); border-color: #b8e0c7; }
 .flash.error { background: var(--bad-bg); color: var(--bad); border-color: #f2bdb8; }

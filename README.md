@@ -9,6 +9,17 @@ manages accounts/courses and reads usage reports.
 
 ## Run it
 
+### Option 1: GitHub Pages (Static Interactive Demo)
+
+The `docs/` folder contains a standalone browser demo (powered by `localStorage`) with light/dark mode toggle and full Student, Faculty, and Admin portals:
+
+1. In your GitHub repository, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Set **Branch** to `main` and folder to `/docs`, then click **Save**.
+4. Open `https://osama-alzahrani-uqu.github.io/mawid/` after deployment completes.
+
+### Option 2: Run the Flask + SQLite App Locally
+
 ```bash
 pip install -r requirements.txt
 python run.py                      # http://127.0.0.1:5000  (full Sprint 3 build, fresh demo data)
