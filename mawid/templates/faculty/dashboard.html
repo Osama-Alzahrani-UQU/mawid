@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Today{% endblock %}
+{% block content %}
+<h1>Today's office hours</h1>
+<p class="sub">{{ weekday }}, {{ today }} · {{ week }} upcoming appointment(s) in the next 7 days</p>
+<div class="grid two">
+<div class="card">
+<h2>Agenda</h2>
+<table><tr><th>Time</th><th>Student</th><th>Course</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for a in agenda %}<tr><td><b>{{ a.start_time }}</b>–{{ a.end_time }}</td><td>{{ a.student_name }}<div class="note">{{ a.student_uid }}</div></td><td>{{ a.course_code or '—' }}</td><td class="note">{{ a.reason }}</td><td>{% with s=a.status %}{% include "_appt_status.html" %}{% endwith %}</td><td style="white-space:nowrap">{% include "faculty/_actions.html" %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">No appointments today.</td></tr>{% endfor %}
+</table></div>
+<div class="card">
+{% if has('approval') %}
+<h2>Pending requests ({{ pending|length }})</h2>
+{% for a in pending %}<div class="notice-item"><span class="dot" style="background:var(--gold)"></span><div style="flex:1"><b>{{ a.student_name }}</b> · {{ a.date }} {{ a.start_time }}<div class="note">{{ a.reason }}</div><div style="margin-top:6px">{% include "faculty/_actions.html" %}</div></div></div>
+{% else %}<p class="empty">No pending requests.</p>{% endfor %}
+{% else %}
+<h2>Tips</h2><p class="muted">Keep your weekly office hours up to date so students only see times when you are really available.</p>
+<a class="btn" href="{{ url_for('faculty.availability') }}">Manage office hours</a>
+{% endif %}
+</div></div>
+{% endblock %}

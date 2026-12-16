@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Find faculty{% endblock %}
+{% block content %}
+<h1>Find a faculty member</h1>
+<p class="sub">Search by name, course code or course title, or filter by department and course.</p>
+<div class="card" style="margin-bottom:18px">
+<form class="row">
+  <div><label class="note">Keyword</label><input name="q" value="{{ q }}" placeholder="e.g. Saeed, CS3809, Database"></div>
+  <div><label class="note">Department</label><select name="department"><option value="">All departments</option>{% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if dep|string == d.id|string }}>{{ d.name }}</option>{% endfor %}</select></div>
+  <div><label class="note">Course</label><select name="course"><option value="">All courses</option>{% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if course|string == c.id|string }}>{{ c.code }} – {{ c.title }}</option>{% endfor %}</select></div>
+  <button class="btn">Search</button>
+</form>
+</div>
+<div class="card">
+<h2>{{ results|length }} result(s)</h2>
+{% for f in results %}
+  <div class="fac">
+    <div class="row" style="align-items:center;flex:1">
+      <div class="avatar" style="flex:0 0 44px">{{ f.full_name.replace('Dr. ','')[:1] }}</div>
+      <div style="flex:1"><b>{{ f.full_name }}</b> <span class="muted">· {{ f.title or '' }}</span><div class="note">{{ f.department }} · {{ f.office or '' }}</div>
+      <div class="chips">{% for c in f.courses %}<span>{{ c }}</span>{% endfor %}</div></div>
+    </div>
+    <a class="btn ghost" href="{{ url_for('student.faculty', faculty_id=f.id) }}">View office hours →</a>
+  </div>
+{% else %}<p class="empty">No faculty member matches your search.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Office hours{% endblock %}
+{% block content %}
+<h1>My weekly office hours</h1>
+<p class="sub">Define recurring windows – Mawid splits them into bookable slots for the next 14 days.</p>
+<div class="grid two">
+<div class="card">
+<h2>Current windows</h2>
+<table><tr><th>Day</th><th>Time</th><th>Slot</th><th>Slots / week</th><th>Location</th><th></th></tr>
+{% for w in windows %}<tr><td><b>{{ WEEKDAYS[w.weekday] }}</b></td><td>{{ w.start_time }}–{{ w.end_time }}</td><td>{{ w.slot_minutes }} min</td><td>{{ slot_starts(w)|length }}</td><td class="note">{{ w.location }}</td>
+<td><form method="post" action="{{ url_for('faculty.delete_window', window_id=w.id) }}">{{ csrf_field() }}<button class="btn small danger">Remove</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="empty">No office hours defined yet.</td></tr>{% endfor %}
+</table></div>
+<div class="card">
+<h2>Add a window</h2>
+<form method="post" class="stack">
+  {{ csrf_field() }}
+  <label>Day</label><select name="weekday">{% for i in [6,0,1,2,3] %}<option value="{{ i }}">{{ WEEKDAYS[i] }}</option>{% endfor %}</select>
+  <div class="row"><div><label>From</label><input type="time" name="start_time" value="10:00" required></div><div><label>To</label><input type="time" name="end_time" value="11:00" required></div></div>
+  <label>Slot length (minutes)</label><input type="number" name="slot_minutes" value="15" min="5" max="120">
+  <label>Location</label><input name="location" value="{{ profile.office if profile else '' }}" maxlength="80">
+  <p><button class="btn">Add window</button></p>
+</form>
+{% if has('approval') %}
+<h2 style="margin-top:18px">Booking confirmation</h2>
+<form method="post" action="{{ url_for('faculty.settings') }}" class="stack">{{ csrf_field() }}
+  <select name="auto_confirm"><option value="0" {{ 'selected' if profile and not profile.auto_confirm }}>I approve each request manually</option><option value="1" {{ 'selected' if profile and profile.auto_confirm }}>Confirm bookings automatically</option></select>
+  <p><button class="btn ghost">Save</button></p></form>
+{% endif %}
+</div></div>
+{% endblock %}

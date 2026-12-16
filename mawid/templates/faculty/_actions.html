@@ -1,0 +1,7 @@
+{% if a.status == 'pending' and has('approval') %}
+<form method="post" class="inline" action="{{ url_for('faculty.act', appt_id=a.id, action='confirm') }}">{{ csrf_field() }}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn small">Confirm</button></form>
+<form method="post" class="inline" action="{{ url_for('faculty.act', appt_id=a.id, action='decline') }}">{{ csrf_field() }}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn small danger">Decline</button></form>
+{% elif a.status == 'confirmed' %}
+<form method="post" class="inline" action="{{ url_for('faculty.act', appt_id=a.id, action='complete') }}">{{ csrf_field() }}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn small ghost">Completed</button></form>
+{% if has('approval') %}<form method="post" class="inline" action="{{ url_for('faculty.act', appt_id=a.id, action='no_show') }}">{{ csrf_field() }}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn small danger">No-show</button></form>{% endif %}
+{% endif %}

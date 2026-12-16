@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="row" style="align-items:center"><div><h1>Notifications</h1><p class="sub">Booking updates are also sent to your university e-mail.</p></div>
+<form method="post" action="{{ url_for('common.mark_read') }}">{{ csrf_field() }}<button class="btn ghost">Mark all as read</button></form></div>
+<div class="card">
+{% for n in rows %}
+  <div class="notice-item {{ 'unread' if not n.is_read }}"><span class="dot"></span><div>{{ n.message }}<div class="note">{{ n.created_at }} · {{ n.kind.replace('_',' ') }}</div></div></div>
+{% else %}<p class="empty">No notifications yet.</p>{% endfor %}
+</div>
+{% endblock %}

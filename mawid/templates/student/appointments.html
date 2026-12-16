@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}My appointments{% endblock %}
+{% block content %}
+<h1>My appointments</h1>
+<p class="sub">Upcoming bookings{% if has('cancel') %} – cancel early to free the slot for classmates{% endif %}.</p>
+<div class="card" style="margin-bottom:18px">
+<h2>Upcoming</h2>
+<table><tr><th>Date</th><th>Time</th><th>Faculty</th><th>Location</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for a in upcoming %}<tr><td>{{ a.date }}</td><td>{{ a.start_time }}–{{ a.end_time }}</td><td>{{ a.faculty_name }}</td><td class="note">{{ a.location }}</td><td class="note">{{ a.reason }}</td>
+<td>{% with s=a.status %}{% include "_appt_status.html" %}{% endwith %}</td>
+<td style="white-space:nowrap">{% if has('ics') %}<a class="btn small ghost" href="{{ url_for('student.ics', appt_id=a.id) }}">📅 .ics</a>{% endif %}
+{% if has('cancel') %}<form method="post" class="inline" action="{{ url_for('student.cancel', appt_id=a.id) }}">{{ csrf_field() }}<button class="btn small danger">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No upcoming appointments.</td></tr>{% endfor %}
+</table>
+</div>
+{% if has('waitlist') %}
+<div class="card" style="margin-bottom:18px">
+<h2>My waitlist</h2>
+<table><tr><th>Date</th><th>Time</th><th>Faculty</th><th>Position</th><th></th></tr>
+{% for w in waitlist %}<tr><td>{{ w.date }}</td><td>{{ w.start_time }}</td><td>{{ w.faculty_name }}</td><td>#{{ w.position }}</td><td><form method="post" class="inline" action="{{ url_for('student.leave_waitlist', entry_id=w.id) }}">{{ csrf_field() }}<button class="btn small ghost">Leave</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="empty">You are not on any waitlist.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+<div class="card">
+<h2>History</h2>
+<table><tr><th>Date</th><th>Time</th><th>Faculty</th><th>Course</th><th>Status</th></tr>
+{% for a in history %}<tr><td>{{ a.date }}</td><td>{{ a.start_time }}</td><td>{{ a.faculty_name }}</td><td>{{ a.course_code or '—' }}</td><td>{% with s=a.status %}{% include "_appt_status.html" %}{% endwith %}{% if a.cancel_reason %}<div class="note">{{ a.cancel_reason }}</div>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No past appointments.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

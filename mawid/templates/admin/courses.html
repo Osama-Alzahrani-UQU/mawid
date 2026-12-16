@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1><p class="sub">Link courses to the faculty members who teach them so students can search by course.</p>
+<div class="grid two">
+<div class="card"><table><tr><th>Code</th><th>Title</th><th>Department</th><th>Taught by</th></tr>
+{% for c in rows %}<tr><td><b>{{ c.code }}</b></td><td>{{ c.title }}</td><td class="note">{{ c.department or '—' }}</td><td class="note">{{ c.teachers or '—' }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Assign course</h2><form method="post" class="stack">{{ csrf_field() }}
+<label>Faculty member</label><select name="faculty_id">{% for f in faculty %}<option value="{{ f.id }}">{{ f.full_name }}</option>{% endfor %}</select>
+<label>Course</label><select name="course_id">{% for c in rows %}<option value="{{ c.id }}">{{ c.code }} – {{ c.title }}</option>{% endfor %}</select>
+<p><button class="btn">Assign</button></p></form></div></div>
+{% endblock %}

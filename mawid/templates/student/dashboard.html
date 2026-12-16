@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ current_user.full_name.split(' ')[0] }} 👋</h1>
+<p class="sub">Find an instructor and book an office-hour slot.</p>
+<div class="grid two">
+  <div class="card">
+    <h2>Quick search</h2>
+    <form action="{{ url_for('student.search') }}" class="row">
+      <input name="q" placeholder="Faculty name, course code or course title">
+      <select name="department"><option value="">All departments</option>{% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select>
+      <button class="btn">Search</button>
+    </form>
+    <h2 style="margin-top:22px">Upcoming appointments</h2>
+    <table><tr><th>Date</th><th>Time</th><th>Faculty</th><th>Course</th><th>Status</th></tr>
+    {% for a in upcoming %}<tr><td>{{ a.date }}</td><td>{{ a.start_time }}–{{ a.end_time }}</td><td>{{ a.faculty_name }}</td><td>{{ a.course_code or '—' }}</td><td>{% with s=a.status %}{% include "_appt_status.html" %}{% endwith %}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">No upcoming appointments.</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    {% if has('notifications') %}
+    <h2>Latest notifications</h2>
+    {% for n in notes %}<div class="notice-item {{ 'unread' if not n.is_read }}"><span class="dot"></span><div>{{ n.message }}<div class="note">{{ n.created_at }}</div></div></div>
+    {% else %}<p class="empty">You're all caught up.</p>{% endfor %}
+    {% else %}
+    <h2>How it works</h2>
+    <ol class="muted"><li>Search for your instructor or course.</li><li>Pick a free office-hour slot.</li><li>Write the reason for the meeting and confirm.</li></ol>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

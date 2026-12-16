@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Appointments{% endblock %}
+{% block content %}
+<h1>Appointments</h1>
+<p class="sub">Last 7 days and upcoming. Now: {{ now_str }}</p>
+<div class="card" style="margin-bottom:18px"><form class="row">
+<div><label class="note">Status</label><select name="status"><option value="">All</option>{% for s in ['pending','confirmed','completed','no_show','declined','cancelled'] %}<option value="{{ s }}" {{ 'selected' if status==s }}>{{ s.replace('_',' ') }}</option>{% endfor %}</select></div>
+<div><label class="note">Date</label><input type="date" name="date" value="{{ date }}"></div><button class="btn">Filter</button></form></div>
+<div class="card">
+<table><tr><th>Date</th><th>Time</th><th>Student</th><th>Course</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for a in rows %}<tr><td>{{ a.date }}</td><td>{{ a.start_time }}</td><td>{{ a.student_name }}<div class="note">{{ a.student_uid }}</div></td><td>{{ a.course_code or '—' }}</td><td class="note">{{ a.reason }}</td><td>{% with s=a.status %}{% include "_appt_status.html" %}{% endwith %}</td><td style="white-space:nowrap">{% include "faculty/_actions.html" %}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No appointments match the filter.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

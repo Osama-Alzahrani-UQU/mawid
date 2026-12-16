@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block body %}
+<div class="login-wrap">
+  <div class="login-side">
+    <div class="brand" style="font-size:26px"><span class="logo">🗓</span> Mawid · موعد</div>
+    <h1>Office hours, without the guesswork.</h1>
+    <p>Find your instructor, see their real availability and book a time slot in seconds. Umm Al-Qura University – College of Computing.</p>
+  </div>
+  <div class="login-box">
+    <div class="card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your university ID and password.</p>
+      {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+      <form method="post" class="stack" autocomplete="off">
+        {{ csrf_field() }}
+        <label for="university_id">University ID</label>
+        <input id="university_id" name="university_id" value="{{ university_id or '' }}" required maxlength="20" placeholder="e.g. S1001">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required maxlength="128">
+        <p><button class="btn" style="width:100%;margin-top:14px" type="submit">Log in</button></p>
+      </form>
+      <p class="note">Demo accounts: student S1001 · faculty F1001 · admin A0001 (password Mawid@2026)</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

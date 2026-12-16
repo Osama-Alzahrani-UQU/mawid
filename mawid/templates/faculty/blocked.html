@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Unavailable dates{% endblock %}
+{% block content %}
+<h1>Unavailable dates</h1>
+<p class="sub">Block a day (conference, sick leave…). Its slots disappear and booked students are notified automatically.</p>
+<div class="grid two">
+<div class="card"><h2>Blocked dates</h2>
+<table><tr><th>Date</th><th>Reason</th><th></th></tr>
+{% for b in rows %}<tr><td><b>{{ b.date }}</b></td><td>{{ b.reason }}</td><td><form method="post" action="{{ url_for('faculty.unblock', block_id=b.id) }}">{{ csrf_field() }}<button class="btn small ghost">Unblock</button></form></td></tr>
+{% else %}<tr><td colspan="3" class="empty">No upcoming blocked dates.</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Block a date</h2>
+<form method="post" class="stack">{{ csrf_field() }}
+<label>Date</label><input type="date" name="date" min="{{ min_date }}" required>
+<label>Reason (shown to students)</label><input name="reason" maxlength="120" placeholder="e.g. Attending a conference">
+<p><button class="btn gold">Block date &amp; notify students</button></p></form></div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}{{ fac.full_name }}{% endblock %}
+{% block content %}
+<div class="grid two">
+<div class="card">
+  <h1>{{ fac.full_name }}</h1>
+  <p class="sub">{{ fac.title or '' }} · {{ fac.department }} · {{ fac.office or '' }}</p>
+  <h2>Available office-hour slots (next 14 days)</h2>
+  {% for d in days %}
+  <div class="day"><h3>{{ d.weekday }}, {{ d.date }}</h3><div class="slots">
+    {% for s in d.slots %}
+      {% if s.state == 'free' %}<a class="slot" href="{{ url_for('student.book', faculty_id=fac.id, date=s.date, start=s.start) }}">{{ s.start }}</a>
+      {% elif s.state == 'mine' %}<span class="slot mine" title="Your booking">{{ s.start }} ✓</span>
+      {% else %}<span class="slot taken" title="Already booked">{{ s.start }}
+        {% if has('waitlist') %}{% if s.waitlisted %}<em class="note"> · on waitlist</em>{% else %}<form method="post" action="{{ url_for('student.join_waitlist') }}">{{ csrf_field() }}<input type="hidden" name="faculty_id" value="{{ fac.id }}"><input type="hidden" name="date" value="{{ s.date }}"><input type="hidden" name="start" value="{{ s.start }}"><input type="hidden" name="reason" value="Waitlist request for office hours"><button title="Join the waitlist for this slot">waitlist</button></form>{% endif %}{% endif %}
+      </span>{% endif %}
+    {% endfor %}
+  </div></div>
+  {% else %}<p class="empty">No free office-hour slots in the next 14 days.</p>{% endfor %}
+</div>
+<div class="card">
+  <h2>Courses</h2>
+  <div class="chips">{% for c in courses %}<span>{{ c.code }} – {{ c.title }}</span><br>{% endfor %}</div>
+  <h2 style="margin-top:20px">Legend</h2>
+  <p><span class="slot">10:00</span> free &nbsp; <span class="slot taken">10:15</span> booked &nbsp; <span class="slot mine">10:30 ✓</span> yours</p>
+  {% if has('waitlist') %}<p class="note">Slot taken? Click <b>waitlist</b> – if it is freed you will be booked automatically (first come, first served).</p>{% endif %}
+</div>
+</div>
+{% endblock %}

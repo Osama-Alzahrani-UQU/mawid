@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Book appointment{% endblock %}
+{% block content %}
+<h1>Book an appointment</h1>
+<p class="sub">Confirm the details and tell the instructor what you would like to discuss.</p>
+<div class="grid two">
+<div class="card">
+  <form method="post" class="stack">
+    {{ csrf_field() }}
+    <input type="hidden" name="faculty_id" value="{{ fac.id }}"><input type="hidden" name="date" value="{{ date }}"><input type="hidden" name="start" value="{{ start }}">
+    <label>Course (optional)</label>
+    <select name="course_id"><option value="">General / not course-related</option>{% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if form.get('course_id')==c.id|string }}>{{ c.code }} – {{ c.title }}</option>{% endfor %}</select>
+    <label for="reason">Reason for the meeting</label>
+    <textarea id="reason" name="reason" maxlength="300" placeholder="e.g. I need feedback on our Sprint 1 user stories">{{ form.get('reason','') }}</textarea>
+    <p class="note">5–300 characters. The instructor sees this before the meeting.</p>
+    <button class="btn" type="submit">Confirm booking</button>
+    <a class="btn ghost" href="{{ url_for('student.faculty', faculty_id=fac.id) }}">Back</a>
+  </form>
+</div>
+<div class="card">
+  <h2>Summary</h2>
+  <table>
+    <tr><td class="muted">Faculty</td><td><b>{{ fac.full_name }}</b></td></tr>
+    <tr><td class="muted">Date</td><td>{{ date }}</td></tr>
+    <tr><td class="muted">Time</td><td>{{ start }}{% if end %} – {{ end }}{% endif %}</td></tr>
+    <tr><td class="muted">Location</td><td>{{ window.location if window else fac.office }}</td></tr>
+  </table>
+  {% if has('cancel') %}<p class="note">You can cancel up to 2 hours before the appointment.</p>{% endif %}
+</div>
+</div>
+{% endblock %}

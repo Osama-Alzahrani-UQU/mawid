@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}CSV import{% endblock %}
+{% block content %}
+<h1>Bulk import (CSV)</h1>
+<p class="sub">Load students, faculty or courses at the start of the semester instead of typing them one by one.</p>
+<div class="grid two">
+<div class="card"><form method="post" enctype="multipart/form-data" class="stack">{{ csrf_field() }}
+<label>What are you importing?</label><select name="kind"><option value="users">Users</option><option value="courses">Courses</option></select>
+<label>CSV file</label><input type="file" name="file" accept=".csv" required>
+<p><button class="btn">Upload &amp; import</button></p></form>
+{% if report %}<h2 style="margin-top:16px">Result</h2><p><b>{{ report.created }}</b> {{ report.kind }} created.</p>
+{% if report.errors %}<div class="flash warning">{% for e in report.errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}{% endif %}
+</div>
+<div class="card"><h2>Expected columns</h2>
+<p><b>Users:</b> <code>university_id, full_name, email, role, department</code></p>
+<p><b>Courses:</b> <code>code, title, department</code></p>
+<p class="note">Rows with errors are skipped and reported with their line number; valid rows are still imported. Imported users receive the default password and must change it on first login.</p></div>
+</div>
+{% endblock %}

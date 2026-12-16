@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Department overview</h1>
+<p class="sub">Accounts, courses and office-hours activity.</p>
+<div class="grid four" style="margin-bottom:18px">
+<div class="card stat"><b>{{ counts.get('student',0) }}</b><span>Active students</span></div>
+<div class="card stat"><b>{{ counts.get('faculty',0) }}</b><span>Faculty members</span></div>
+<div class="card stat"><b>{{ courses }}</b><span>Courses</span></div>
+<div class="card stat"><b>{{ report.totals.total }}</b><span>Appointments recorded</span></div>
+</div>
+<div class="grid two">
+<div class="card"><h2>Bookings per faculty</h2>
+<table><tr><th>Faculty</th><th>Total</th><th>Completed</th><th>No-show rate</th></tr>
+{% for f in report.per_faculty %}<tr><td>{{ f.full_name }}</td><td>{{ f.total or 0 }}</td><td>{{ f.completed or 0 }}</td><td>{{ f.no_show_rate }}%</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Quick actions</h2>
+<p><a class="btn" href="{{ url_for('admin.users') }}">Manage users</a> <a class="btn ghost" href="{{ url_for('admin.import_csv') }}">Import CSV</a></p>
+<p><a class="btn ghost" href="{{ url_for('admin.courses') }}">Courses</a> {% if has('reports') %}<a class="btn gold" href="{{ url_for('admin.reports') }}">Usage reports</a>{% endif %}</p></div>
+</div>
+{% endblock %}

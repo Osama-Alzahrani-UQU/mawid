@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Office-hours usage report</h1>
+<p class="sub">Use these numbers to plan office-hour capacity and follow up on no-shows.</p>
+<div class="card" style="margin-bottom:18px"><form class="row"><div><label class="note">From</label><input type="date" name="from" value="{{ date_from }}"></div><div><label class="note">To</label><input type="date" name="to" value="{{ date_to }}"></div><button class="btn">Apply</button></form></div>
+<div class="grid four" style="margin-bottom:18px">
+<div class="card stat"><b>{{ report.totals.total }}</b><span>Appointments</span></div>
+<div class="card stat"><b>{{ report.totals.completed }}</b><span>Completed meetings</span></div>
+<div class="card stat"><b>{{ report.totals.cancelled }}</b><span>Cancelled</span></div>
+<div class="card stat"><b id="no-show-rate">{{ report.totals.no_show_rate }}%</b><span>No-show rate</span></div>
+</div>
+<div class="grid two">
+<div class="card"><h2>By faculty member</h2>
+<table><tr><th>Faculty</th><th>Total</th><th>Completed</th><th>No-show</th><th>Cancelled</th><th>Upcoming</th><th>No-show rate</th></tr>
+{% for f in report.per_faculty %}<tr><td>{{ f.full_name }}</td><td>{{ f.total or 0 }}</td><td>{{ f.completed or 0 }}</td><td>{{ f.no_show or 0 }}</td><td>{{ f.cancelled or 0 }}</td><td>{{ f.upcoming or 0 }}</td><td><b>{{ f.no_show_rate }}%</b></td></tr>{% endfor %}
+</table></div>
+<div class="card"><h2>Demand by weekday</h2><div class="bars">
+{% for d, n in report.by_weekday %}<div class="bar"><span>{{ d }}</span><div style="width:{{ (n / peak * 220)|round|int }}px"></div><em>{{ n }}</em></div>{% endfor %}</div>
+<h2 style="margin-top:18px">Top courses</h2>
+<table>{% for c in report.by_course[:5] %}<tr><td>{{ c.code }}</td><td>{{ c.n }}</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}
