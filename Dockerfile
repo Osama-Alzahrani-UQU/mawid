@@ -1,10 +1,10 @@
 # Mawid container image (Sprint 3 - DevOps). Build:  docker build -t mawid .
 # Run:  docker run -p 8000:8000 -e MAWID_SECRET_KEY=change-me -v mawid-data:/data mawid
-FROM python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.12-slim
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt gunicorn==22.0.0
+RUN pip install --no-cache-dir -r requirements.txt
 COPY mawid ./mawid
 COPY wsgi.py .
 
