@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mawid-prototype
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --bind 0.0.0.0:$PORT wsgi:app
+    envVars:
+      - key: MAWID_SECRET_KEY
+        generateValue: true
+      - key: MAWID_SPRINT
+        value: "3"
+      - key: MAWID_DB
+        value: /tmp/mawid.sqlite
